@@ -1,549 +1,226 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sweet Honey — A Little Sweetness in Every Sip & Bite</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body data-page="home">
-  <!-- Sticky Navbar -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="index.html" class="brand-logo" aria-label="Sweet Honey Home">
-        <span class="logo-badge">SH</span>
-        <div class="logo-text">
-          <span class="logo-title">Sweet Honey</span>
-          <span class="logo-sub">Dessert &amp; Drinks</span>
-        </div>
-      </a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Praktikum jQuery Logic</title>
 
-      <nav class="nav-links" id="navLinks" aria-label="Navigasi Utama">
-        <a href="index.html" class="nav-link active">Home</a>
-        <a href="#menuSection" class="nav-link">Menu</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="orders.html" class="nav-link">Orders</a>
-        <a href="#footerContact" class="nav-link">Contact</a>
-      </nav>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
-      <div class="nav-actions">
-        <div class="nav-search">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" id="navSearchInput" placeholder="Cari menu..." aria-label="Cari dessert atau minuman">
-        </div>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 100%);
+        min-height: 100vh;
+        color: #1e3a5f;
+        margin: 0;
+        padding: 20px;
+      }
 
-        <button type="button" class="icon-btn" id="openWishlistBtn" aria-label="Buka Wishlist">
-          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-          <span class="badge badge-pink" id="wishlistCount">0</span>
-        </button>
+      .container {
+        max-width: 800px;
+        margin: auto;
+      }
 
-        <button type="button" class="icon-btn" id="openCartBtn" aria-label="Buka Keranjang">
-          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="9" cy="21" r="1"></circle>
-            <circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-          </svg>
-          <span class="badge badge-blue" id="cartCount">0</span>
-        </button>
+      .bagian {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        border: 1px solid #fbcfe8;
+        box-shadow: 0 4px 12px rgba(236, 72, 153, 0.1);
+      }
 
-        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Buka Menu Navigasi">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+      h1 {
+        text-align: center;
+        color: #db2777;
+      }
+
+      h2 {
+        text-align: center;
+        color: #0284c7;
+      }
+
+      input {
+        padding: 10px;
+        width: 90%;
+        margin: 8px 0;
+        border: 1px solid #93c5fd;
+        border-radius: 6px;
+        background: #f0f9ff;
+        color: #1e3a5f;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: #ec4899;
+        background: #fff5f9;
+      }
+
+      button {
+        padding: 10px 16px;
+        background: linear-gradient(90deg, #3b82f6, #ec4899);
+        color: #ffffff;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        border-radius: 6px;
+        margin: 5px 0;
+        transition: opacity 0.2s ease;
+      }
+
+      button:hover {
+        opacity: 0.9;
+      }
+
+      .kotak {
+        background: #dbeafe;
+        border-left: 4px solid #3b82f6;
+        padding: 15px;
+        margin: 8px 0;
+        border-radius: 6px;
+      }
+
+      .barang {
+        background: #fce7f3;
+        border-left: 4px solid #ec4899;
+        padding: 12px;
+        margin: 8px 0;
+        border-radius: 6px;
+      }
+
+      #hasilNilai,
+      #hasilStok {
+        font-weight: bold;
+        color: #0284c7;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Praktikum jQuery Logic</h1>
+      <p style="text-align: center">Belajar IF ELSE dan EACH menggunakan jQuery</p>
+
+      <!-- BAGIAN 1 -->
+      <div class="bagian">
+        <h2>1. Cek Kelulusan Mahasiswa</h2>
+
+        <input type="number" id="nilai" placeholder="Masukkan nilai 0-100" />
+
+        <br />
+
+        <button id="cekNilai">Cek Nilai</button>
+
+        <p id="hasilNilai"></p>
+      </div>
+
+      <!-- BAGIAN 2 -->
+      <div class="bagian">
+        <h2>2. Perulangan EACH</h2>
+
+        <div class="kotak">Pemrograman Web</div>
+        <div class="kotak">Basis Data</div>
+        <div class="kotak">Sistem Informasi</div>
+        <div class="kotak">Analisis Sistem</div>
+
+        <button id="ubahWarna">Ubah Semua Warna</button>
+      </div>
+
+      <!-- BAGIAN 3 -->
+      <div class="bagian">
+        <h2>3. Cek Stok Barang</h2>
+
+        <div class="barang" data-stok="10">Laptop (Stok: 10)</div>
+        <div class="barang" data-stok="0">Mouse (Stok: 0)</div>
+        <div class="barang" data-stok="3">Keyboard (Stok: 3)</div>
+        <div class="barang" data-stok="7">Monitor (Stok: 7)</div>
+
+        <button id="cekStok">Cek Status Stok</button>
+
+        <p id="hasilStok"></p>
       </div>
     </div>
-  </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="hero-decor decor-pink"></div>
-      <div class="hero-decor decor-blue"></div>
+    <script>
+      $(document).ready(function () {
 
-      <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <span class="pill-tag">A Little Sweetness in Every Sip &amp; Bite.</span>
-          <h1 class="hero-title">Make Your Day <span>Sweeter.</span></h1>
-          <p class="hero-desc">
-            Nikmati sajian dessert lembut dan minuman segar racikan harian dari bahan pilihan berkualitas. Pesan mudah dengan kustomisasi ukuran, tingkat kemanisan, dan topping favoritmu.
-          </p>
-          <div class="hero-cta">
-            <a href="#menuSection" class="btn btn-primary">Explore Menu</a>
-            <a href="about.html" class="btn btn-secondary">Cerita Kami</a>
-          </div>
-          <div class="hero-metrics">
-            <div class="metric-item">
-              <strong>100%</strong>
-              <span>Freshly Made</span>
-            </div>
-            <div class="metric-divider"></div>
-            <div class="metric-item">
-              <strong>4.9 / 5</strong>
-              <span>Rating Pelanggan</span>
-            </div>
-            <div class="metric-divider"></div>
-            <div class="metric-item">
-              <strong>SWEET10</strong>
-              <span>Promo Diskon 10%</span>
-            </div>
-          </div>
-        </div>
+        // ==========================================
+        // SOAL 1 - IF ELSE: Cek Kelulusan Mahasiswa
+        // ==========================================
+        $("#cekNilai").click(function () {
+          var inputan = $("#nilai").val();
+          var nilai = Number(inputan);
+          var hasil = $("#hasilNilai");
 
-        <div class="hero-visual reveal">
-          <div class="hero-image-card">
-            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80" alt="Strawberry Cheesecake dan Minuman Segar Sweet Honey">
-            <div class="floating-card card-top">
-              <span class="dot dot-pink"></span>
-              <div>
-                <strong>Signature Dessert</strong>
-                <small>Creamy &amp; Less Sweet</small>
-              </div>
-            </div>
-            <div class="floating-card card-bottom">
-              <span class="dot dot-blue"></span>
-              <div>
-                <strong>Custom Topping</strong>
-                <small>Boba, Cheese Foam &amp; Oreo</small>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          if (inputan === "" || isNaN(nilai) || nilai < 0 || nilai > 100) {
+            hasil.text("Input tidak valid! Masukkan nilai antara 0 sampai 100.");
+            hasil.css("color", "#db2777"); // pink tua
+          } else if (nilai >= 60) {
+            hasil.text("Selamat, Anda LULUS!");
+            hasil.css("color", "#0284c7"); // biru cerah
+          } else {
+            hasil.text("Maaf, Anda TIDAK LULUS!");
+            hasil.css("color", "#db2777"); // pink tua
+          }
+        });
 
-    <!-- Best Seller Section -->
-    <section class="section best-seller-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <span class="section-kicker">Pilihan Favorit</span>
-            <h2 class="section-title">Best Seller Menu</h2>
-          </div>
-          <p class="section-subtitle">Menu terlaris yang paling sering dipesan pelanggan Sweet Honey minggu ini.</p>
-        </div>
+        // ==========================================
+        // SOAL 2 - EACH: Mengubah Warna Semua Kotak
+        // ==========================================
+        $("#ubahWarna").click(function () {
+          $(".kotak").each(function () {
+            $(this).css({
+              "background-color": "#fbcfe8", // berubah ke pink lembut
+              "border-left-color": "#ec4899"
+            });
+          });
+        });
 
-        <div class="best-seller-grid" id="bestSellerGrid">
-          <!-- Dirender oleh JavaScript -->
-        </div>
-      </div>
-    </section>
+        // ==========================================
+        // SOAL 3 - EACH dan IF ELSE: Cek Stok Barang
+        // ==========================================
+        $("#cekStok").click(function () {
+          // Hapus status dan pesan sebelumnya agar tidak menumpuk
+          $(".status-stok").remove();
+          $("#hasilStok").text("");
 
-    <!-- Menu Catalog Section -->
-    <section class="section menu-catalog-section" id="menuSection">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <span class="section-kicker">Katalog Lengkap</span>
-            <h2 class="section-title">Dessert &amp; Minuman</h2>
-          </div>
+          $(".barang").each(function () {
+            var stok = Number($(this).data("stok"));
+            var status;
+            var warna;
+            var borderWarna;
 
-          <div class="catalog-controls">
-            <div class="category-tabs" role="tablist">
-              <button type="button" class="tab-btn active" data-category="all">Semua Menu</button>
-              <button type="button" class="tab-btn" data-category="dessert">Dessert</button>
-              <button type="button" class="tab-btn" data-category="minuman">Minuman</button>
-            </div>
+            if (stok === 0) {
+              status = "Habis";
+              warna = "#f9a8d4"; // pink tegas
+              borderWarna = "#db2777";
+            } else if (stok < 5) {
+              status = "Stok Menipis";
+              warna = "#e0e7ff"; // biru lavender lembut
+              borderWarna = "#6366f1";
+            } else {
+              status = "Tersedia";
+              warna = "#bae6fd"; // biru langit lembut
+              borderWarna = "#0284c7";
+            }
 
-            <div class="catalog-search">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <input type="text" id="catalogSearchInput" placeholder="Cari nama dessert atau minuman...">
-            </div>
-          </div>
-        </div>
+            $(this).css({
+              "background-color": warna,
+              "border-left-color": borderWarna
+            });
 
-        <!-- Status Pencarian -->
-        <div class="search-status-bar" id="searchStatusBar" style="display: none;">
-          <span id="searchStatusText"></span>
-          <button type="button" class="link-reset" id="resetFilterBtn">Reset Filter</button>
-        </div>
+            $(this).append(
+              '<strong class="status-stok" style="display:block; margin-top:6px; color:#1e3a5f;">Status: ' +
+                status +
+                "</strong>"
+            );
+          });
 
-        <!-- Loading State -->
-        <div class="loading-grid" id="menuLoadingState">
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-        </div>
+          $("#hasilStok").text("Pemeriksaan stok selesai!");
+        });
 
-        <!-- Product Grid -->
-        <div class="menu-grid" id="menuGrid">
-          <!-- Dirender oleh JavaScript -->
-        </div>
-
-        <!-- Empty State Pencarian -->
-        <div class="empty-state" id="menuEmptyState" style="display: none;">
-          <div class="empty-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </div>
-          <h3>Menu tidak ditemukan</h3>
-          <p>Coba gunakan kata kunci lain atau pilih kategori menu yang tersedia.</p>
-          <button type="button" class="btn btn-primary" id="emptyResetBtn">Tampilkan Semua Menu</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Ringkasan About di Halaman Utama -->
-    <section class="section home-about-preview">
-      <div class="container">
-        <div class="about-banner reveal">
-          <div class="about-banner-text">
-            <span class="section-kicker">Tentang Sweet Honey</span>
-            <h2>Manis yang Pas untuk Setiap Momen Istimewa</h2>
-            <p>
-              Sweet Honey hadir dengan konsep toko dessert dan minuman modern yang mengutamakan keseimbangan rasa, tampilan estetik, dan kenyamanan pemesanan digital.
-            </p>
-            <a href="about.html" class="btn btn-secondary">Pelajari Selengkapnya</a>
-          </div>
-          <div class="about-banner-cards">
-            <div class="mini-feature">
-              <h4>Bahan Berkualitas</h4>
-              <p>Menggunakan buah segar, susu murni, dan cokelat premium pilihan.</p>
-            </div>
-            <div class="mini-feature">
-              <h4>Kustomisasi Bebas</h4>
-              <p>Atur ukuran cup, kadar gula, dan ekstra topping sesuai selera.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="footer" id="footerContact">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="brand-logo">
-          <span class="logo-badge">SH</span>
-          <div class="logo-text">
-            <span class="logo-title">Sweet Honey</span>
-            <span class="logo-sub">A Little Sweetness in Every Sip &amp; Bite.</span>
-          </div>
-        </a>
-        <p class="footer-desc">
-          Toko dessert dan minuman modern dengan cita rasa lembut, segar, dan tampilan estetik untuk menemani harimu.
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h4>Navigasi</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="#menuSection">Katalog Menu</a></li>
-          <li><a href="about.html">Tentang Kami</a></li>
-          <li><a href="orders.html">Riwayat Pesanan</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Kontak Toko</h4>
-        <ul>
-          <li>Jl. Melati Manis No. 27, Serang</li>
-          <li>WhatsApp: +62 812-3456-7827</li>
-          <li>Email: hello@sweethoney.id</li>
-          <li>Buka Setiap Hari: 10.00 - 21.00 WIB</li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Sosial Media</h4>
-        <div class="social-links">
-          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram Sweet Honey">Instagram</a>
-          <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok Sweet Honey">TikTok</a>
-          <a href="https://wa.me/6281234567827" target="_blank" rel="noopener" aria-label="WhatsApp Sweet Honey">WhatsApp</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 Sweet Honey. All rights reserved. — Tugas UAS Pemrograman Web 1 (Absen 27).</p>
-    </div>
-  </footer>
-
-  <!-- Backdrop Overlay untuk Drawer & Modal -->
-  <div class="backdrop" id="globalBackdrop"></div>
-
-  <!-- Wishlist Drawer -->
-  <aside class="side-drawer" id="wishlistDrawer" aria-label="Daftar Wishlist">
-    <div class="drawer-header">
-      <div>
-        <h3>Wishlist Favorit</h3>
-        <small>Simpan menu kesukaanmu di sini</small>
-      </div>
-      <button type="button" class="close-drawer-btn" id="closeWishlistBtn" aria-label="Tutup Wishlist">&times;</button>
-    </div>
-
-    <div class="drawer-body" id="wishlistItems">
-      <!-- Dirender oleh JavaScript -->
-    </div>
-  </aside>
-
-  <!-- Shopping Cart & Checkout Drawer -->
-  <aside class="side-drawer cart-drawer" id="cartDrawer" aria-label="Keranjang Pesanan">
-    <div class="drawer-header">
-      <div>
-        <h3>Keranjang Pesanan</h3>
-        <small>Periksa item dan lengkapi data pemesan</small>
-      </div>
-      <button type="button" class="close-drawer-btn" id="closeCartBtn" aria-label="Tutup Keranjang">&times;</button>
-    </div>
-
-    <div class="drawer-body">
-      <!-- Daftar Item Keranjang -->
-      <div class="cart-items-list" id="cartItems">
-        <!-- Dirender oleh JavaScript -->
-      </div>
-
-      <!-- Form Checkout & Pembayaran (Tampil saat keranjang tidak kosong) -->
-      <form id="checkoutForm" class="checkout-panel" novalidate style="display: none;">
-        <div class="panel-divider"></div>
-
-        <!-- Kode Promo -->
-        <div class="form-group">
-          <label for="promoInput">Kode Promo</label>
-          <div class="promo-row">
-            <input type="text" id="promoInput" placeholder="Masukkan kode (contoh: SWEET10)">
-            <button type="button" class="btn btn-soft-blue" id="applyPromoBtn">Pakai</button>
-          </div>
-          <small class="form-feedback" id="promoMessage"></small>
-        </div>
-
-        <!-- Informasi Pelanggan -->
-        <h4 class="panel-subtitle">Informasi Pelanggan</h4>
-
-        <div class="form-group">
-          <label for="customerName">Nama Pelanggan <span class="req">*</span></label>
-          <input type="text" id="customerName" placeholder="Masukkan nama lengkap" required>
-          <small class="error-text" id="errorCustomerName"></small>
-        </div>
-
-        <div class="form-group">
-          <label for="customerWhatsapp">Nomor WhatsApp <span class="req">*</span></label>
-          <input type="tel" id="customerWhatsapp" placeholder="Contoh: 081234567890" required>
-          <small class="error-text" id="errorCustomerWhatsapp"></small>
-        </div>
-
-        <div class="form-group">
-          <label>Metode Pengambilan <span class="req">*</span></label>
-          <div class="delivery-toggle">
-            <label class="radio-pill">
-              <input type="radio" name="orderType" value="Pickup" checked>
-              <span>Pickup (Ambil di Toko)</span>
-            </label>
-            <label class="radio-pill">
-              <input type="radio" name="orderType" value="Delivery">
-              <span>Delivery (Antar ke Alamat)</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="form-group" id="deliveryAddressGroup" style="display: none;">
-          <label for="customerAddress">Alamat Pengantaran <span class="req">*</span></label>
-          <textarea id="customerAddress" rows="2" placeholder="Masukkan alamat lengkap, patokan, atau nomor rumah"></textarea>
-          <small class="error-text" id="errorCustomerAddress"></small>
-        </div>
-
-        <div class="form-group">
-          <label for="paymentMethod">Metode Pembayaran <span class="req">*</span></label>
-          <select id="paymentMethod">
-            <option value="QRIS">QRIS</option>
-            <option value="Tunai di kasir">Tunai di kasir</option>
-            <option value="Transfer bank">Transfer bank</option>
-          </select>
-
-          <!-- Panel Instruksi Pembayaran Dinamis -->
-          <div class="payment-info-box" id="paymentInfoBox">
-            <!-- Konten QRIS (Default tampil karena QRIS terpilih di awal) -->
-            <div class="payment-detail" id="qrisPaymentPanel">
-              <p class="payment-detail-title">Scan Barcode QRIS Sweet Honey</p>
-              <div class="qris-card">
-                <img
-                  src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=SWEETHONEY-QRIS-ORDER"
-                  alt="Barcode QRIS Sweet Honey"
-                  class="qris-img"
-                >
-                <span class="qris-merchant">NMID: ID1026002799881 • Sweet Honey</span>
-              </div>
-              <small class="payment-hint">Scan menggunakan e-wallet atau m-banking favoritmu sebelum konfirmasi pesanan.</small>
-            </div>
-
-            <!-- Konten Transfer Bank -->
-            <div class="payment-detail" id="bankPaymentPanel" style="display: none;">
-              <p class="payment-detail-title">Informasi Rekening Transfer Bank</p>
-              <div class="bank-account-card">
-                <div class="bank-row">
-                  <span>Bank</span>
-                  <strong>BCA (Bank Central Asia)</strong>
-                </div>
-                <div class="bank-row">
-                  <span>No. Rekening</span>
-                  <div class="copy-account-wrap">
-                    <strong id="bankAccountNumber">5270894127</strong>
-                    <button type="button" class="btn-copy-mini" id="copyAccountBtn">Salin</button>
-                  </div>
-                </div>
-                <div class="bank-row">
-                  <span>Atas Nama</span>
-                  <strong>Sweet Honey Official</strong>
-                </div>
-              </div>
-              <small class="payment-hint">Pastikan nominal transfer sesuai dengan Total Pembayaran pada ringkasan.</small>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Ringkasan Biaya -->
-        <div class="summary-box">
-          <div class="summary-row">
-            <span>Subtotal</span>
-            <span id="subtotalText">Rp 0</span>
-          </div>
-          <div class="summary-row">
-            <span>Diskon</span>
-            <span id="discountText" class="text-pink">- Rp 0</span>
-          </div>
-          <div class="summary-row" id="deliveryFeeRow" style="display: none;">
-            <span>Ongkos Kirim</span>
-            <span id="deliveryFeeText">Rp 8.000</span>
-          </div>
-          <div class="summary-row">
-            <span>Pajak (10%)</span>
-            <span id="taxText">Rp 0</span>
-          </div>
-          <div class="summary-row total-row">
-            <span>Total Pembayaran</span>
-            <span id="totalText">Rp 0</span>
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-block" id="checkoutBtn">Konfirmasi &amp; Pesan Sekarang</button>
-      </form>
-    </div>
-  </aside>
-
-  <!-- Modal Detail & Kustomisasi Produk -->
-  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-dialog">
-      <button type="button" class="modal-close" id="closeProductModalBtn" aria-label="Tutup Detail Produk">&times;</button>
-
-      <div class="modal-product-grid">
-        <div class="modal-image-wrap">
-          <img id="modalProductImg" src="" alt="Foto Produk">
-          <span class="product-badge" id="modalProductBadge">Best Seller</span>
-        </div>
-
-        <div class="modal-details">
-          <div class="modal-meta">
-            <span class="category-pill" id="modalProductCategory">Dessert</span>
-            <span class="rating-pill" id="modalProductRating">★ 4.9</span>
-          </div>
-          <h3 id="modalTitle">Nama Produk</h3>
-          <p class="modal-desc" id="modalProductDesc">Deskripsi lengkap produk.</p>
-          <p class="modal-base-price" id="modalBasePrice">Rp 0</p>
-
-          <div class="variant-section">
-            <label class="field-label">Pilih Ukuran</label>
-            <div class="variant-options" id="sizeOptions">
-              <label class="option-card">
-                <input type="radio" name="size" value="Regular" data-price="0" checked>
-                <span>Regular <em>(+Rp 0)</em></span>
-              </label>
-              <label class="option-card">
-                <input type="radio" name="size" value="Large" data-price="5000">
-                <span>Large <em>(+Rp 5.000)</em></span>
-              </label>
-            </div>
-          </div>
-
-          <div class="variant-section" id="sugarGroup">
-            <label class="field-label" for="sugarSelect">Tingkat Kemanisan</label>
-            <select id="sugarSelect" class="form-select">
-              <option value="Normal Sugar (100%)">Normal Sugar (100%)</option>
-              <option value="Less Sugar (50%)">Less Sugar (50%)</option>
-              <option value="No Sugar (0%)">No Sugar (0%)</option>
-            </select>
-          </div>
-
-          <div class="variant-section">
-            <label class="field-label">Topping Tambahan</label>
-            <div class="topping-options">
-              <label class="option-card">
-                <input type="checkbox" class="topping-cb" value="Boba Pearl" data-price="4000">
-                <span>Boba Pearl <em>(+Rp 4.000)</em></span>
-              </label>
-              <label class="option-card">
-                <input type="checkbox" class="topping-cb" value="Cheese Foam" data-price="5000">
-                <span>Cheese Foam <em>(+Rp 5.000)</em></span>
-              </label>
-              <label class="option-card">
-                <input type="checkbox" class="topping-cb" value="Oreo Crumbs" data-price="3000">
-                <span>Oreo Crumbs <em>(+Rp 3.000)</em></span>
-              </label>
-            </div>
-          </div>
-
-          <div class="variant-section">
-            <label class="field-label" for="itemNote">Catatan Pesanan</label>
-            <input type="text" id="itemNote" class="form-input" placeholder="Contoh: Es sedikit, sendok terpisah...">
-          </div>
-
-          <div class="modal-footer-actions">
-            <div class="qty-stepper">
-              <button type="button" id="modalQtyMinus" aria-label="Kurangi jumlah">-</button>
-              <span id="modalQtyValue">1</span>
-              <button type="button" id="modalQtyPlus" aria-label="Tambah jumlah">+</button>
-            </div>
-
-            <button type="button" class="btn btn-primary flex-1" id="confirmAddBtn">
-              Tambah ke Keranjang • <span id="modalTotalPrice">Rp 0</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Checkout Confirmation (Bukan Invoice / Struk) -->
-  <div class="modal" id="confirmationModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
-    <div class="modal-dialog confirm-dialog">
-      <div class="confirm-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-      </div>
-      <h3 id="confirmTitle">Pesanan Berhasil Dibuat!</h3>
-      <p class="confirm-subtitle">Terima kasih telah memesan di <strong>Sweet Honey</strong>. Pesananmu sedang kami siapkan.</p>
-
-      <div class="confirm-summary-card" id="confirmationDetails">
-        <!-- Dirender oleh JavaScript -->
-      </div>
-
-      <div class="confirm-actions">
-        <a href="orders.html" class="btn btn-secondary">Lihat Riwayat Pesanan</a>
-        <button type="button" class="btn btn-primary" id="closeConfirmBtn">Selesai</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification Container -->
-  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
-
-  <!-- jQuery CDN & Main Script -->
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="script.js"></script>
-</body>
+      });
+    </script>
+  </body>
 </html>
